@@ -5,6 +5,8 @@ from datetime import date
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.responses import RedirectResponse
+
 
 app = FastAPI(title="CNI EDGE VALIDATOR")
 
@@ -26,6 +28,10 @@ def validate_cni(cni_number: str, expiry_date: date, today: date | None = None) 
     if expiry_date < today:
         errors.append("CNI is expired")
     return errors
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/healthz")
