@@ -5,6 +5,13 @@ from datetime import date
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.responses import RedirectResponse
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
+
 
 app = FastAPI(title="CNI EDGE VALIDATOR")
 
